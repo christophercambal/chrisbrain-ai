@@ -207,11 +207,26 @@
 
     function addMessage(text, type) {
       const message = document.createElement("div");
+
       message.className = "message " + type;
       message.textContent = text;
 
       messages.appendChild(message);
       messages.scrollTop = messages.scrollHeight;
+    }
+
+    function getSelectedNumber(text) {
+      const match = text.match(/^\s*(?:number\s*)?(\d{1,2})\s*$/i);
+
+      if (!match) return null;
+
+      const number = Number(match[1]);
+
+      if (number >= 1 && number <= 30) {
+        return number;
+      }
+
+      return null;
     }
 
     chatForm.addEventListener("submit", function(e) {
@@ -230,46 +245,54 @@
 
         if (command === "menu") {
           prankStarted = true;
+
           addMessage(
-            "Pili ka ulit ng number 1 hanggang 30. 😂",
+            "Pili ka ng number 1 hanggang 30. 😂",
             "bot"
           );
+
           return;
         }
 
         if (command === "exit") {
           prankStarted = false;
+
           addMessage(
             "Okay! Normal chat mode activated. Ano ang pag-uusapan natin?",
             "bot"
           );
+
           return;
         }
 
-        const number = Number(text);
+        const selectedNumber = getSelectedNumber(text);
 
-        if (prankStarted &&
-            Number.isInteger(number) &&
-            responses[number]) {
+        if (prankStarted && selectedNumber !== null) {
 
-          addMessage(responses[number], "bot");
+          addMessage(
+            responses[selectedNumber],
+            "bot"
+          );
 
         } else if (!prankStarted) {
+
+          prankStarted = true;
 
           addMessage(
             "Sorry, busy ako. Inaayos ko pa ang personality ko. Joke lang! Pili ka ng number 1 to 30. 😂",
             "bot"
           );
 
-          prankStarted = true;
-
         } else {
 
-          const reply = randomReplies[
-            Math.floor(Math.random() * randomReplies.length)
-          ];
+          const randomIndex = Math.floor(
+            Math.random() * randomReplies.length
+          );
 
-          addMessage(reply, "bot");
+          addMessage(
+            randomReplies[randomIndex],
+            "bot"
+          );
 
         }
 
