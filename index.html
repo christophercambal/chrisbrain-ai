@@ -13,7 +13,6 @@
 
     body {
       margin: 0;
-      padding: 0;
       background: #101114;
       color: white;
       font-family: Arial, sans-serif;
@@ -154,28 +153,59 @@
     const messages = document.getElementById("messages");
 
     let awaitingChoice = false;
+    let prankStarted = false;
 
     const responses = {
       1: "Tumigil ka na. Hindi ka na niya mahal. May iba na siya. Move on na, please. 😭",
-
       2: "System message: Alam kong hinahanap mo pa rin siya, pero may bago na siyang mahal. Huwag mo nang ipilit. HAHAHA!",
-
       3: "Wait, processing... Kahit ako hindi ko maintindihan ang buhay mo.",
-
-      4: "Hindi lahat ng hinahanap mo ay dapat mong balikan. Minsan, kailangan mo ring tanggapin ang reality.",
-
+      4: "Hindi lahat ng hinahanap mo ay dapat mong balikan.",
       5: "Sorry, wala akong solution sa problemang ikaw rin ang gumawa. 😭",
-
       6: "Your feelings have been detected. Unfortunately, walang available na response.",
-
-      7: "Warning: Baka umaasa ka na naman. Please check your expectations.",
-
-      8: "May tanong ka ba o kailangan mo lang ng kausap? Be honest. 😂",
-
+      7: "Warning: Baka umaasa ka na naman.",
+      8: "May tanong ka ba o kailangan mo lang ng kausap?",
       9: "Please try again later. Ang puso mo ay currently under maintenance.",
+      10: "Pero mahal mo pa? HAHAHA! 😭",
 
-      10: "Number 10? Ang tapang mo pumili. Sayang, hindi kasama sa prize ang closure. 😭"
+      11: "Crush mo siya, pero crush ba ka niya? Importanteng question 'yan. 😭",
+      12: "Nag-good morning ka, pero seen lang ang good morning mo. HAHAHA!",
+      13: "Congratulations! Ikaw na naman ang nag-first move. 🏆",
+      14: "Hindi ka niya nire-reject, hindi ka rin niya pinipili. Nasa waiting list ka ba? 😭",
+      15: "POV: Nag-online siya pero hindi ikaw ang chinat.",
+      16: "Baka naman friendly lang siya. Huwag kang gumawa ng wedding invitation agad. HAHAHA!",
+      17: "May feelings ka sa kanya, pero may feelings ba siyang i-reciprocate? System error!",
+      18: "Stop checking their profile. Hindi dadami ang chance mo sa kakatingin. 😭",
+      19: "Ang tanong: Crush mo ba talaga siya o gusto mo lang ng attention niya?",
+      20: "Ikaw ang nag-aabang ng reply, siya ang nag-aabang ng ibang reply. 💀",
+      21: "Breaking news: May bago na siyang crush. Ikaw, may bagong pag-asa pa rin. HAHAHA!",
+      22: "Hindi ka niya type? Okay lang. Hindi rin naman lahat ng tao marunong pumili. 😭",
+      23: "One-sided love detected. Please restart your expectations.",
+      24: "Nag-story ka para mapansin niya, pero ibang tao ang nag-react. HAHAHA!",
+      25: "Delulu level: Expert. Reality level: Hindi ka niya kilala. 😭",
+      26: "Bakit ka naghihintay sa taong hindi naman nangakong babalik?",
+      27: "May chance pa ba? Meron! Pero hindi guaranteed. HAHAHA!",
+      28: "Hindi ka niya pinili. Pero at least may character development ka na.",
+      29: "Last question: Kung hindi siya mag-chat, ilang araw ka pang maghihintay? 😭",
+      30: "System shutdown! Sobra na ang pag-iisip mo sa taong hindi naman nag-iisip sa'yo. HAHAHA!"
     };
+
+    const randomReplies = [
+      "Ohh, really? 😂",
+      "Interesting... Tell me more.",
+      "Wait, what? HAHAHA!",
+      "I see. Ano pa?",
+      "Hmm... noted!",
+      "HAHAHA! Hindi ko inaasahan 'yan.",
+      "Can you explain that again?",
+      "Okay, I'm listening.",
+      "That's something I didn't expect. 😭",
+      "Sige, continue.",
+      "May point ka rin naman.",
+      "Wait lang, iniisip ko pa.",
+      "Wow. That's deep. 😂",
+      "And then what happened?",
+      "Interesting choice of words!"
+    ];
 
     function addMessage(text, type) {
       const message = document.createElement("div");
@@ -198,7 +228,16 @@
 
       setTimeout(function() {
 
-        if (awaitingChoice) {
+        if (!prankStarted) {
+          addMessage(
+            "Sorry, busy ako. Inaayos ko pa ang personality ko. Joke lang! Pili ka ng number 1 to 30.",
+            "bot"
+          );
+
+          prankStarted = true;
+          awaitingChoice = true;
+
+        } else if (awaitingChoice) {
           const number = Number(text);
 
           if (Number.isInteger(number) && responses[number]) {
@@ -206,21 +245,21 @@
             awaitingChoice = false;
           } else {
             addMessage(
-              "Invalid choice! Pili ka lang ng number 1 hanggang 10. 😂",
+              "Pili ka lang ng number 1 hanggang 30. 😂",
               "bot"
             );
           }
 
         } else {
-          addMessage(
-            "Sorry, busy ako. Inaayos ko pa ang personality ko. Joke lang! Pili ka ng number 1 to 10.",
-            "bot"
-          );
+          const reply =
+            randomReplies[
+              Math.floor(Math.random() * randomReplies.length)
+            ];
 
-          awaitingChoice = true;
+          addMessage(reply, "bot");
         }
 
-      }, 400);
+      }, 500);
     });
   </script>
 
