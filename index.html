@@ -106,10 +106,6 @@
       cursor: pointer;
     }
 
-    button:hover {
-      background: #40578f;
-    }
-
     @media (max-width: 500px) {
       .app {
         height: 100vh;
@@ -187,27 +183,8 @@
       30: "System shutdown! Sobra na ang pag-iisip mo sa taong hindi naman nag-iisip sa'yo. HAHAHA!"
     };
 
-    const randomReplies = [
-      "Ohh, really? 😂",
-      "Interesting... Tell me more.",
-      "Wait, what? HAHAHA!",
-      "I see. Ano pa?",
-      "Hmm... noted!",
-      "HAHAHA! Hindi ko inaasahan 'yan.",
-      "Can you explain that again?",
-      "Okay, I'm listening.",
-      "That's something I didn't expect. 😭",
-      "Sige, continue.",
-      "May point ka rin naman.",
-      "Wait lang, iniisip ko pa.",
-      "Wow. That's deep. 😂",
-      "And then what happened?",
-      "Interesting choice of words!"
-    ];
-
     function addMessage(text, type) {
       const message = document.createElement("div");
-
       message.className = "message " + type;
       message.textContent = text;
 
@@ -222,11 +199,7 @@
 
       const number = Number(match[1]);
 
-      if (number >= 1 && number <= 30) {
-        return number;
-      }
-
-      return null;
+      return number >= 1 && number <= 30 ? number : null;
     }
 
     chatForm.addEventListener("submit", function(e) {
@@ -241,41 +214,7 @@
 
       setTimeout(function() {
 
-        const command = text.toLowerCase();
-
-        if (command === "menu") {
-          prankStarted = true;
-
-          addMessage(
-            "Pili ka ng number 1 hanggang 30. 😂",
-            "bot"
-          );
-
-          return;
-        }
-
-        if (command === "exit") {
-          prankStarted = false;
-
-          addMessage(
-            "Okay! Normal chat mode activated. Ano ang pag-uusapan natin?",
-            "bot"
-          );
-
-          return;
-        }
-
-        const selectedNumber = getSelectedNumber(text);
-
-        if (prankStarted && selectedNumber !== null) {
-
-          addMessage(
-            responses[selectedNumber],
-            "bot"
-          );
-
-        } else if (!prankStarted) {
-
+        if (!prankStarted) {
           prankStarted = true;
 
           addMessage(
@@ -283,17 +222,38 @@
             "bot"
           );
 
-        } else {
+          return;
+        }
 
-          const randomIndex = Math.floor(
-            Math.random() * randomReplies.length
-          );
+        const command = text.toLowerCase();
 
+        if (command === "menu") {
           addMessage(
-            randomReplies[randomIndex],
+            "Pili ka ulit ng number 1 hanggang 30. 😂",
             "bot"
           );
+          return;
+        }
 
+        if (command === "exit") {
+          prankStarted = false;
+
+          addMessage(
+            "Okay! Conversation ended. Message me again anytime.",
+            "bot"
+          );
+          return;
+        }
+
+        const number = getSelectedNumber(text);
+
+        if (number !== null) {
+          addMessage(responses[number], "bot");
+        } else {
+          addMessage(
+            "Hindi ko maintindihan. Pili ka lang ng number 1 hanggang 30. 😂",
+            "bot"
+          );
         }
 
       }, 500);
