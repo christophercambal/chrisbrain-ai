@@ -152,7 +152,6 @@
     const userInput = document.getElementById("userInput");
     const messages = document.getElementById("messages");
 
-    let awaitingChoice = false;
     let prankStarted = false;
 
     const responses = {
@@ -166,7 +165,6 @@
       8: "May tanong ka ba o kailangan mo lang ng kausap?",
       9: "Please try again later. Ang puso mo ay currently under maintenance.",
       10: "Pero mahal mo pa? HAHAHA! 😭",
-
       11: "Crush mo siya, pero crush ba ka niya? Importanteng question 'yan. 😭",
       12: "Nag-good morning ka, pero seen lang ang good morning mo. HAHAHA!",
       13: "Congratulations! Ikaw na naman ang nag-first move. 🏆",
@@ -228,35 +226,51 @@
 
       setTimeout(function() {
 
-        if (!prankStarted) {
+        const command = text.toLowerCase();
+
+        if (command === "menu") {
+          prankStarted = true;
           addMessage(
-            "Sorry, busy ako. Inaayos ko pa ang personality ko. Joke lang! Pili ka ng number 1 to 30.",
+            "Pili ka ulit ng number 1 hanggang 30. 😂",
+            "bot"
+          );
+          return;
+        }
+
+        if (command === "exit") {
+          prankStarted = false;
+          addMessage(
+            "Okay! Normal chat mode activated. Ano ang pag-uusapan natin?",
+            "bot"
+          );
+          return;
+        }
+
+        const number = Number(text);
+
+        if (prankStarted &&
+            Number.isInteger(number) &&
+            responses[number]) {
+
+          addMessage(responses[number], "bot");
+
+        } else if (!prankStarted) {
+
+          addMessage(
+            "Sorry, busy ako. Inaayos ko pa ang personality ko. Joke lang! Pili ka ng number 1 to 30. 😂",
             "bot"
           );
 
           prankStarted = true;
-          awaitingChoice = true;
-
-        } else if (awaitingChoice) {
-          const number = Number(text);
-
-          if (Number.isInteger(number) && responses[number]) {
-            addMessage(responses[number], "bot");
-            awaitingChoice = false;
-          } else {
-            addMessage(
-              "Pili ka lang ng number 1 hanggang 30. 😂",
-              "bot"
-            );
-          }
 
         } else {
-          const reply =
-            randomReplies[
-              Math.floor(Math.random() * randomReplies.length)
-            ];
+
+          const reply = randomReplies[
+            Math.floor(Math.random() * randomReplies.length)
+          ];
 
           addMessage(reply, "bot");
+
         }
 
       }, 500);
